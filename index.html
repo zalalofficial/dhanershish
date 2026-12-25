@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080d0b">
+  <meta name="description" content="Nexa Player - Audio, Video & Your Media">
+  <title>Nexa Player</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/premium.css">
+  <link rel="stylesheet" href="css/player-themes.css">
+  <link rel="stylesheet" href="css/ringtone-maker.css">
+  <link rel="stylesheet" href="css/media-downloader.css">
+  <link rel="stylesheet" href="css/3d-experience.css">
+  <link rel="stylesheet" href="css/audio-player-layout.css">
+  <link rel="stylesheet" href="css/player-redesign.css">
+  <link rel="stylesheet" href="css/video-redesign.css">
+<script src="capacitor.js"></script>
+<script src="js/app.js" defer></script>
+<script src="js/advanced-equalizer.js" defer></script>
+<script src="js/player-themes.js" defer></script>
+<script src="js/immersive-experience.js" defer></script>
+<script src="js/crossfade-gapless.js" defer></script>
+<script src="js/bluetooth-audio-control.js" defer></script>
+<script src="js/player-controls-menu.js" defer></script>
+<script src="js/ringtone-maker.js" defer></script>
+<script src="js/yt-download.js" defer></script>
+<script src="js/media-downloader.js" defer></script>
+<script src="js/sleep-timer.js" defer></script>
+<script src="js/library-features.js" defer></script>
+  <script src="js/premium-upgrade.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon"><img src="assets/icon.png" alt="Nexa Player logo"></div>
+        <div>
+          <h1>Nexa <span>Player</span></h1>
+          <p>Audio • Video • Your Media</p>
+        </div>
+      </div>
+
+      <button class="icon-btn search-toggle-btn" id="searchToggleBtn" aria-label="Search" aria-expanded="false" title="Search">⌕</button>
+
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+        ⚙
+      </button>
+    </header>
+
+    <!-- Search -->
+    <section class="search-area" id="searchArea">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search your media..."
+        >
+        <button type="button" class="search-close-btn" id="searchCloseBtn" aria-label="Close search" title="Close search">×</button>
+      </div>
+    </section>
+
+    <!-- Welcome -->
+    <section class="welcome">
+      <div>
+        <span class="welcome-label">YOUR PERSONAL MEDIA SPACE</span>
+        <h2>Enjoy your<br><span>favorite media.</span></h2>
+        <p>Your music and videos, all in one place.</p>
+      </div>
+      <div class="welcome-art">♫</div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+
+      <button class="action-card music-card" id="addMusicBtn">
+        <div class="action-icon">♫</div>
+        <div>
+          <h3>Music</h3>
+          <p>Play your audio</p>
+        </div>
+        <span class="action-arrow">›</span>
+      </button>
+
+      <button class="action-card video-card" id="addVideoBtn">
+        <div class="action-icon">▶</div>
+        <div>
+          <h3>Video</h3>
+          <p>Watch your videos</p>
+        </div>
+        <span class="action-arrow">›</span>
+      </button>
+
+    </section>
+
+    <!-- Library -->
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-subtitle">YOUR COLLECTION</span>
+          <h2>My Library</h2>
+        </div>
+        <button class="text-btn" id="browseBtn">Browse all</button>
+      </div>
+
+      <div class="library-grid">
+
+        <button class="library-item" id="libraryMusicBtn">
+          <div class="library-icon music-icon">♫</div>
+          <div>
+            <h3>All Music</h3>
+            <p id="musicCount">0 songs</p>
+          </div>
+        </button>
+
+        <button class="library-item" id="libraryVideoBtn">
+          <div class="library-icon video-icon">▶</div>
+          <div>
+            <h3>All Videos</h3>
+            <p id="videoCount">0 videos</p>
+          </div>
+        </button>
+
+        <button class="library-item" id="favoritesBtn">
+          <div class="library-icon favorite-icon">♡</div>
+          <div>
+            <h3>Favorites</h3>
+            <p>Your favorites</p>
+          </div>
+        </button>
+
+        <button class="library-item" id="recentBtn">
+          <div class="library-icon recent-icon">◷</div>
+          <div>
+            <h3>Recently Played</h3>
+            <p>Play history</p>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-subtitle">PICK UP WHERE YOU LEFT OFF</span>
+          <h2>Recently Added</h2>
+        </div>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">♫</div>
+        <h3>Your library is waiting</h3>
+        <p>Add music or videos from your phone to get started.</p>
+        <button class="primary-btn" id="importBtn">＋ Add Media</button>
+      </div>
+
+      <div class="media-list" id="mediaList"></div>
+
+    </section>
+
+    <!-- Direct Media Downloader -->
+    <section class="section nexa-download-section" id="nexaDownloadSection">
+      <div class="section-heading">
+        <div>
+          <span class="section-subtitle">SAVE MEDIA TO YOUR PHONE</span>
+          <h2>Media Downloader</h2>
+        </div>
+        <span class="nexa-download-mark">↓</span>
+      </div>
+      <div class="nexa-download-card">
+        <div class="nexa-download-intro">
+          <div class="nexa-download-icon">⇩</div>
+          <div>
+            <h3>Download audio or video</h3>
+            <p>সরাসরি মিডিয়া ফাইলের লিংক পেস্ট করুন।</p>
+          </div>
+        </div>
+        <label class="nexa-download-label" for="nexaMediaUrl">Media URL</label>
+        <div class="nexa-download-entry">
+          <input id="nexaMediaUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/audio.mp3">
+          <button type="button" id="nexaMediaDownloadBtn">Continue</button>
+        </div>
+        <p class="nexa-download-note">MP3, MP4 সহ সরাসরি ফাইল লিংক, অথবা YouTube লিংক দিন।</p>
+        <p class="nexa-download-status" id="nexaMediaDownloadStatus" role="status" aria-live="polite"></p>
+        <div class="nexa-yt-history-panel">
+          <div class="nexa-yt-history-heading"><strong>ডাউনলোড তালিকা</strong><span>Queue &amp; History</span></div>
+          <div id="nexaYtDownloadHistory" class="nexa-yt-history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hidden File Inputs -->
+    <input
+      type="file"
+      id="audioInput"
+      accept="audio/*"
+      multiple
+      hidden
+    >
+
+    <input
+      type="file"
+      id="videoInput"
+      accept="video/*"
+      multiple
+      hidden
+    >
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer" preload="metadata"></audio>
+
+    <!-- Video Player -->
+<div class="video-modal" id="videoModal" hidden>
+
+  <div class="video-top-bar">
+    <button class="close-video" id="closeVideoBtn">✕</button>
+    <div class="video-heading">
+      <div class="video-title" id="videoTitle">Now Playing</div>
+      <span class="video-app-title" id="videoAppTitle">Nexa Player</span>
+    </div>
+    <div class="video-window-actions">
+      <button class="video-window-btn" id="videoPipBtn" aria-label="Floating window" title="Floating window">▣</button>
+      <button class="video-window-btn video-lock-btn" id="videoLockBtn" aria-label="Lock controls" title="Lock controls">🔓</button>
+      <button class="video-window-btn" id="videoFullscreenBtn" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+    </div>
+  </div>
+
+  <div class="video-stage" id="videoStage">
+
+    <video
+      id="videoPlayer"
+      playsinline
+      preload="metadata">
+    </video>
+
+    <!-- SEEK ANIMATION OVERLAY -->
+<div class="video-seek-feedback" id="videoSeekFeedback">
+  <div class="seek-feedback-icon" id="seekFeedbackIcon">
+    <span>»</span>
+  </div>
+  <div class="seek-feedback-time" id="seekFeedbackTime">
+    +10s
+  </div>
+</div>
+    
+    <div class="video-spinner" aria-hidden="true"></div>
+
+    <div class="video-controls" id="videoControls">
+
+      <div class="video-control-buttons video-transport-controls">
+        <button id="videoPrevBtn" aria-label="Previous video" title="Previous video"></button>
+        <button id="videoBackward" aria-label="Back 10 seconds" title="Back 10 seconds">10</button>
+        <button id="videoPlayPause" class="video-main-play" aria-label="Play or pause"></button>
+        <button id="videoForward" aria-label="Forward 10 seconds" title="Forward 10 seconds">10</button>
+        <button id="videoNextBtn" aria-label="Next video" title="Next video"></button>
+      </div>
+
+      <div class="video-bottom">
+        <div class="video-time-row">
+          <span id="videoCurrentTime">0:00</span>
+          <input type="range" id="videoSeekBar" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="videoDuration">0:00</span>
+        </div>
+        <div class="video-control-buttons video-options-controls">
+          <button id="videoSpeedBtn" aria-label="Playback speed">x1</button>
+          <button id="videoRatioBtn" aria-label="Screen ratio">16:9</button>
+          <button id="videoOrientationBtn" aria-label="Screen orientation"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Bottom Player -->
+    <div class="mini-player" id="miniPlayer">
+
+      <div class="mini-cover" id="miniCover">♫</div>
+
+      <div class="mini-info">
+        <h4 id="nowPlayingTitle">Nothing Playing</h4>
+        <p id="nowPlayingArtist">Choose a song to play</p>
+      </div>
+
+      <button class="player-control" id="previousBtn" aria-label="Previous">
+        |◀
+      </button>
+
+      <button class="player-control play-control" id="playPauseBtn" aria-label="Play">
+        ▶
+      </button>
+
+      <button class="player-control" id="nextBtn" aria-label="Next">
+        ▶|
+      </button>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span>
+        <small>Home</small>
+      </button>
+
+      <button class="nav-item" data-page="music">
+        <span>♫</span>
+        <small>Music</small>
+      </button>
+
+      <button class="nav-item" data-page="video">
+        <span>▣</span>
+        <small>Video</small>
+      </button>
+
+      <button class="nav-item" data-page="folders">
+        <span>▤</span>
+        <small>Folders</small>
+      </button>
+
+      <button class="nav-item" data-page="playlists">
+  <span>♫</span>
+  <small>Playlists</small>
+</button>
+      
+
+    </nav>
+
+  </div>
+
+</body>
+</html>

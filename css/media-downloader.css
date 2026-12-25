@@ -1,0 +1,122 @@
+.nexa-download-section { margin-top: 8px; }
+.nexa-download-mark {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 14px; color: #19d47b; background: #19d47b18;
+  border: 1px solid #19d47b35; font-size: 25px; font-weight: 800;
+}
+.nexa-download-card {
+  padding: 17px; border-radius: 22px; border: 1px solid #ffffff14;
+  background: linear-gradient(145deg, #14251c, #0d1511 75%);
+  box-shadow: 0 12px 30px #00000020;
+}
+.nexa-download-intro { display:flex; align-items:center; gap:12px; margin-bottom:17px; }
+.nexa-download-icon,.nexa-download-dialog-icon {
+  flex:0 0 46px; width:46px; height:46px; display:grid; place-items:center;
+  border-radius:15px; color:#19d47b; background:#19d47b20; font-size:25px; font-weight:800;
+}
+.nexa-download-intro h3 { margin:0 0 4px; color:#f4fff8; font-size:15px; }
+.nexa-download-intro p { margin:0; color:#9aafa1; font-size:12px; }
+.nexa-download-label { display:block; margin:0 0 7px; color:#b9c9be; font-size:11px; font-weight:700; }
+.nexa-download-entry { display:flex; gap:8px; }
+.nexa-download-entry input {
+  min-width:0; flex:1; height:46px; padding:0 12px; border-radius:13px;
+  border:1px solid #ffffff20; outline:none; background:#080d0b; color:#f5fff8; font-size:12px;
+}
+.nexa-download-entry input:focus { border-color:#19d47b; }
+.nexa-download-entry button,.nexa-download-start {
+  border:0; border-radius:13px; padding:0 15px; background:#19d47b; color:#062012;
+  font-weight:800; font-size:12px; white-space:nowrap;
+}
+.nexa-download-note,.nexa-download-status { margin:10px 1px 0; color:#91a497; font-size:11px; line-height:1.55; }
+.nexa-download-status:empty { display:none; }
+.nexa-download-status.is-error { color:#ff9b9b; }
+.nexa-download-overlay {
+  position:fixed; inset:0; z-index:10050; display:flex; align-items:flex-end; justify-content:center;
+  padding:16px 13px calc(18px + env(safe-area-inset-bottom));
+  background:#000a; backdrop-filter:blur(8px);
+}
+.nexa-download-dialog {
+  width:min(100%,480px); max-height:88vh; overflow:auto; padding:21px;
+  border:1px solid #ffffff1b; border-radius:25px; color:#f4fff8;
+  background:linear-gradient(155deg,#182a20,#0b120e 72%); box-shadow:0 24px 80px #0009;
+  animation:nexaDownloadIn .24s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes nexaDownloadIn { from { opacity:0; transform:translateY(25px) scale(.98); } to { opacity:1; transform:none; } }
+.nexa-download-dialog-head { display:flex; justify-content:space-between; align-items:center; }
+.nexa-download-close { width:35px; height:35px; border:0; border-radius:50%; background:#ffffff12; color:#dce9df; font-size:24px; }
+.nexa-download-dialog-kicker { display:block; margin-top:17px; color:#19d47b; font-size:9px; font-weight:900; letter-spacing:1.5px; }
+.nexa-download-dialog h2 { margin:7px 0 5px; font-size:21px; }
+.nexa-download-dialog-sub { margin:0 0 16px; color:#a8b9ad; font-size:12px; }
+.nexa-download-source { display:flex; align-items:center; gap:11px; padding:13px; border-radius:16px; border:1px solid #19d47b65; background:#19d47b12; }
+.nexa-download-file-icon { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border-radius:12px; color:#19d47b; background:#19d47b20; font-size:11px; font-weight:900; }
+.nexa-download-source div { flex:1; min-width:0; }
+.nexa-download-source strong,.nexa-download-source small { display:block; }
+.nexa-download-source strong { font-size:12px; }
+.nexa-download-source small { margin-top:4px; color:#9aafa1; font-size:10px; line-height:1.4; }
+.nexa-download-check { color:#19d47b; font-weight:900; }
+.nexa-download-dialog-url { overflow-wrap:anywhere; max-height:52px; overflow:auto; margin:12px 1px; color:#8ea294; font-size:10px; }
+.nexa-download-dialog-status { min-height:18px; margin:10px 1px 13px; color:#b8c9bd; font-size:11px; line-height:1.55; }
+.nexa-download-start { width:100%; min-height:48px; }
+.nexa-download-start:disabled { opacity:.45; }
+.nexa-download-legal { margin:12px 2px 0; color:#718578; font-size:9px; line-height:1.5; text-align:center; }
+:root[data-theme="light"] .nexa-download-card { background:linear-gradient(145deg,#ffffff,#eff8f2); border-color:#0c6b3b20; }
+:root[data-theme="light"] .nexa-download-intro h3 { color:#173323; }
+:root[data-theme="light"] .nexa-download-intro p,:root[data-theme="light"] .nexa-download-note { color:#587363; }
+:root[data-theme="light"] .nexa-download-entry input { background:#fff; color:#173323; border-color:#0c6b3b35; }
+:root[data-theme="light"] .nexa-download-dialog { background:linear-gradient(155deg,#fff,#edf7f0); color:#173323; }
+:root[data-theme="light"] .nexa-download-dialog-sub,:root[data-theme="light"] .nexa-download-source small,:root[data-theme="light"] .nexa-download-dialog-url { color:#587363; }
+@media (max-width:360px) {
+  .nexa-download-card { padding:13px; }
+  .nexa-download-entry { flex-direction:column; }
+  .nexa-download-entry button { min-height:43px; }
+}
+
+.nexa-yt-list { display:flex; flex-direction:column; gap:8px; }
+.nexa-yt-option { min-height:44px; }
+
+
+/* YouTube downloader audio-first options */
+.nexa-yt-section-label {
+  margin: 12px 1px 2px;
+  color: var(--nexa-accent, #19d47b);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+.nexa-yt-audio-option {
+  border: 1px solid rgba(25,212,123,.55) !important;
+  background: rgba(25,212,123,.12) !important;
+  color: var(--text-primary, inherit) !important;
+  font-weight: 800;
+}
+
+
+/* Audio format choices */
+.nexa-yt-list .nexa-yt-audio-option { text-align:left; }
+.nexa-yt-list .nexa-yt-option:not(.nexa-yt-audio-option) {
+  background:rgba(255,255,255,.07);
+  color:var(--text-primary,#eef8f1);
+  border:1px solid rgba(255,255,255,.12);
+}
+:root[data-theme="light"] .nexa-yt-list .nexa-yt-option:not(.nexa-yt-audio-option) {
+  background:#f0f6f2;
+  color:#173323;
+  border-color:#0c6b3b25;
+}
+
+
+/* YouTube download queue and completed history */
+.nexa-yt-history-panel { margin-top:15px; padding-top:13px; border-top:1px solid #ffffff18; }
+.nexa-yt-history-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; color:#dcebe1; font-size:12px; }
+.nexa-yt-history-heading span { color:#819889; font-size:9px; letter-spacing:.5px; text-transform:uppercase; }
+.nexa-yt-history-list { display:flex; flex-direction:column; gap:7px; }
+.nexa-yt-history-empty { margin:0; color:#819889; font-size:11px; }
+.nexa-yt-history-item { display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid #ffffff12; border-radius:12px; background:#ffffff08; }
+.nexa-yt-history-info { min-width:0; flex:1; }
+.nexa-yt-history-info strong,.nexa-yt-history-info small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nexa-yt-history-info strong { color:#eaf5ed; font-size:11px; }
+.nexa-yt-history-info small { margin-top:3px; color:#92a99a; font-size:10px; }
+.nexa-yt-open { border:0; border-radius:9px; padding:7px 11px; background:#19d47b; color:#062012; font-size:10px; font-weight:800; }
+:root[data-theme="light"] .nexa-yt-history-heading,:root[data-theme="light"] .nexa-yt-history-info strong { color:#173323; }
+:root[data-theme="light"] .nexa-yt-history-item { background:#fff; border-color:#0c6b3b20; }
+:root[data-theme="light"] .nexa-yt-history-info small,:root[data-theme="light"] .nexa-yt-history-empty { color:#587363; }

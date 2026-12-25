@@ -1,0 +1,956 @@
+/* =========================================================
+   NEXA PLAYER — PREMIUM EXPERIENCE STYLES
+========================================================= */
+
+.nexa-settings-page {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.nexa-settings-page .page-title {
+  font-size: clamp(29px, 7vw, 38px);
+  letter-spacing: -1.3px;
+  margin-bottom: 7px;
+}
+
+.nexa-settings-page .page-subtitle {
+  color: #9aa99f;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.nexa-settings-page .settings-list {
+  display: grid;
+  gap: 12px;
+}
+
+.nexa-settings-page .nexa-setting-card {
+  position: relative;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(25,212,123,.09), transparent 48%),
+    linear-gradient(145deg, #14231a, #0e1712);
+  box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  animation: nexaSettingEnter .42s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(var(--setting-index, 0) * 45ms);
+}
+
+.nexa-settings-page .nexa-setting-card > div:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.nexa-settings-page .nexa-setting-card strong {
+  color: #f5f8f6;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nexa-settings-page .nexa-setting-card small {
+  color: #8f9d94;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nexa-settings-page .nexa-setting-card input[type="checkbox"] {
+  width: 48px;
+  height: 27px;
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 30px;
+  background: #29352e;
+  position: relative;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.nexa-settings-page .nexa-setting-card input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #dce7df;
+  transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+
+.nexa-settings-page .nexa-setting-card input[type="checkbox"]:checked {
+  background: #13bd70;
+  border-color: #13bd70;
+}
+
+.nexa-settings-page .nexa-setting-card input[type="checkbox"]:checked::after {
+  transform: translateX(21px);
+  background: #062012;
+}
+
+.nexa-settings-page .accent-options {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nexa-settings-page .accent-dot {
+  width: 28px;
+  height: 28px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
+
+.nexa-settings-page .accent-dot:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.nexa-developer-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 24px 0 12px;
+  padding: 15px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(25,212,123,.22);
+  border-radius: 19px;
+  background: linear-gradient(125deg, rgba(18,62,39,.8), rgba(13,24,17,.96));
+}
+
+.nexa-dev-mark {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #26e58b, #087a49);
+  color: #04170c;
+  font-size: 24px;
+  font-weight: 900;
+  box-shadow: 0 5px 18px rgba(25,212,123,.2);
+}
+
+.nexa-dev-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.nexa-dev-kicker {
+  color: #71dca8;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.35px;
+}
+
+.nexa-dev-copy strong {
+  color: #f4fbf6;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.nexa-dev-copy small {
+  color: #9aada1;
+  font-size: 10px;
+}
+
+.nexa-dev-spark {
+  margin-left: auto;
+  color: rgba(25,212,123,.6);
+  font-size: 20px;
+}
+
+@keyframes nexaSettingEnter {
+  from { opacity:  0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Premium video controls: keep close / PiP / fullscreen reachable
+   and visually grouped at the top; playback controls sit at bottom. */
+.video-modal {
+  background: #020403;
+}
+
+.video-top-bar.nexa-video-top {
+  min-height: 58px;
+  padding: max(10px, env(safe-area-inset-top)) 15px 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,0));
+  z-index: 30;
+}
+
+.video-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.video-top-bar .close-video,
+.video-top-bar .video-window-btn {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 50%;
+  background: rgba(25,31,27,.78);
+  color: #fff;
+  font-size: 19px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.28);
+}
+
+.video-top-bar .video-app-title {
+  color: rgba(255,255,255,.88);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+
+.video-controls.nexa-video-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 17px max(17px, env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.88) 24%, rgba(0,0,0,.96));
+  z-index: 25;
+}
+
+.video-controls .video-title {
+  margin-bottom: 13px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 2px 10px #000;
+}
+
+.video-control-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 13px;
+}
+
+.video-control-buttons button {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 15px;
+  background: rgba(35,39,37,.88);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 6px 17px rgba(0,0,0,.25);
+}
+
+.video-control-buttons #videoPlayPause {
+  min-width: 62px;
+  min-height: 53px;
+  background: #19d47b;
+  border-color: #19d47b;
+  color: #04190d;
+  font-size: 20px;
+}
+
+.video-controls input[type="range"] {
+  width: 100%;
+  accent-color: #19d47b;
+  min-height: 24px;
+}
+
+.video-time-row {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.8);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.video-modal.controls-hidden .video-top-bar,
+.video-modal.controls-hidden .video-controls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.media-cover img,
+.mini-cover img,
+.player-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.media-cover.has-artwork,
+.mini-cover.has-artwork {
+  overflow: hidden;
+  background: #101a15;
+}
+
+@media (max-width: 380px) {
+  .video-control-buttons { gap: 6px; }
+  .video-control-buttons button {
+    min-width: 46px;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .video-control-buttons #videoPlayPause {
+    min-width: 54px;
+    min-height: 48px;
+  }
+}
+
+
+/* Settings page refresh */
+.nexa-settings-list {
+  display: grid;
+  gap: 14px;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.nexa-settings-section {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 21px;
+  background: linear-gradient(150deg, rgba(22,37,28,.98), rgba(11,19,14,.98));
+  box-shadow: 0 10px 26px rgba(0,0,0,.13);
+}
+.nexa-settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 16px 13px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nexa-settings-section-title > span {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(25,212,123,.12);
+  color: #55e9a0;
+  font-size: 18px;
+}
+.nexa-settings-section-title div { display: grid; gap: 3px; }
+.nexa-settings-section-title strong { color: #f3f8f4; font-size: 14px; font-weight: 850; }
+.nexa-settings-section-title small { color: #8fa095; font-size: 10px; }
+.nexa-settings-section .nexa-setting-row {
+  width: 100%;
+  min-height: 67px;
+  padding: 13px 16px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+.nexa-settings-section .nexa-setting-row:last-child { border-bottom: 0; }
+.nexa-settings-section .nexa-setting-row > div:first-child { min-width: 0; display: grid; gap: 5px; }
+.nexa-settings-section .nexa-setting-row strong { color: #edf5ef; font-size: 12px; }
+.nexa-settings-section .nexa-setting-row small { color: #8d9b92; font-size: 10px; line-height: 1.5; }
+.nexa-settings-section .nexa-setting-button { color: inherit; cursor: pointer; }
+.nexa-settings-section .nexa-setting-button:active { background: rgba(255,255,255,.045); }
+.nexa-settings-section .accent-dot {
+  width: 25px; height: 25px; border: 2px solid rgba(255,255,255,.2);
+  transition: transform .18s ease, outline .18s ease;
+}
+.nexa-settings-section .accent-dot.selected {
+  outline: 2px solid #f4fff7; outline-offset: 3px; transform: scale(.9);
+}
+.nexa-setting-chevron { color: #7b9586; font-size: 25px; line-height: 1; }
+.nexa-settings-note, .nexa-setting-info {
+  display: flex; align-items: center; gap: 11px; margin: 12px; padding: 12px;
+  border: 1px solid rgba(25,212,123,.13); border-radius: 14px; background: rgba(25,212,123,.055);
+}
+.nexa-settings-note > span { color: #50d995; font-size: 22px; }
+.nexa-settings-note div, .nexa-setting-info { min-width: 0; }
+.nexa-settings-note strong, .nexa-setting-info strong { display: block; color: #dcece2; font-size: 11px; }
+.nexa-settings-note small, .nexa-setting-info small { display: block; margin-top: 4px; color: #91a197; font-size: 10px; line-height: 1.5; }
+.nexa-settings-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 13px 13px 0; }
+.nexa-settings-stats > div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.035); }
+.nexa-settings-stats strong { display: block; color: #5ce6a1; font-size: 21px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.nexa-settings-stats small { display: block; margin-top: 3px; color: #92a197; font-size: 10px; }
+.nexa-version-pill { padding: 5px 9px; border: 1px solid rgba(25,212,123,.2); border-radius: 20px; color: #69e7a9; font-size: 9px; font-weight: 900; letter-spacing: 1px; }
+.nexa-developer-card {
+  display: flex; align-items: center; gap: 13px; margin: 22px 0 12px; padding: 17px;
+  overflow: hidden; border: 1px solid rgba(25,212,123,.25); border-radius: 22px;
+  background: radial-gradient(circle at 100% 0, rgba(25,212,123,.18), transparent 48%), linear-gradient(135deg,#163b29,#0c1711 78%);
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+}
+.nexa-dev-avatar {
+  width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 17px;
+  background: linear-gradient(145deg,#46e99a,#08784a); color: #052012;
+  font-size: 25px; font-weight: 950; box-shadow: 0 7px 20px rgba(25,212,123,.22);
+}
+.nexa-dev-copy { min-width: 0; display: grid; gap: 4px; }
+.nexa-dev-kicker { color: #6ee6a9; font-size: 8px; font-weight: 900; letter-spacing: 1.3px; }
+.nexa-dev-copy strong { color: #f3fbf6; font-size: 14px; font-weight: 850; }
+.nexa-dev-copy small { color: #9aafa2; font-size: 10px; }
+.nexa-dev-spark { margin-left: auto; color: #67e6a7; font-size: 24px; }
+.nexa-settings-actions { margin-top: 15px; }
+
+
+/* Developer Facebook profile link */
+.nexa-dev-facebook {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 5px;
+  padding: 6px 10px;
+  border: 1px solid rgba(75,155,255,.28);
+  border-radius: 10px;
+  background: rgba(24,119,242,.12);
+  color: #8fc2ff;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.nexa-dev-facebook:active { transform: scale(.96); }
+
+
+/* Real developer profile photo */
+.nexa-dev-avatar {
+  overflow: hidden;
+  padding: 0;
+  background: #10291c;
+}
+.nexa-dev-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+
+/* Compact premium-generated pages and cards */
+.nexa-settings-page { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.nexa-settings-page .page-title { font-size: clamp(22px, 6vw, 28px); margin-bottom: 4px; }
+.nexa-settings-page .page-subtitle { margin-bottom: 13px; line-height: 1.45; font-size: 11px; }
+.nexa-settings-page .settings-list, .nexa-settings-list { gap: 8px; }
+.nexa-settings-page .nexa-setting-card {
+  min-height: 60px; gap: 9px; padding: 11px 12px; border-radius: 15px;
+}
+.nexa-settings-page .nexa-setting-card > div:first-child { gap: 3px; }
+.nexa-settings-page .nexa-setting-card strong { font-size: 12px; }
+.nexa-settings-page .nexa-setting-card small { font-size: 10px; line-height: 1.35; }
+.nexa-settings-page .nexa-setting-card input[type="checkbox"] { width: 42px; height: 24px; }
+.nexa-settings-page .nexa-setting-card input[type="checkbox"]::after { width: 16px; height: 16px; }
+.nexa-settings-page .nexa-setting-card input[type="checkbox"]:checked::after { transform: translateX(18px); }
+.nexa-settings-section { border-radius: 15px; }
+.nexa-settings-section-title { gap: 8px; padding: 10px 12px 9px; }
+.nexa-settings-section-title > span { width: 29px; height: 29px; border-radius: 9px; font-size: 15px; }
+.nexa-settings-section-title strong { font-size: 12px; }
+.nexa-settings-section-title small { font-size: 9px; }
+.nexa-settings-section .nexa-setting-row { min-height: 54px; padding: 9px 12px; }
+.nexa-settings-section .nexa-setting-row > div:first-child { gap: 3px; }
+.nexa-settings-section .nexa-setting-row strong { font-size: 11px; }
+.nexa-settings-section .nexa-setting-row small { font-size: 9px; line-height: 1.35; }
+.nexa-settings-stats { gap: 7px; padding: 9px 9px 0; }
+.nexa-settings-stats > div { padding: 9px; border-radius: 11px; }
+.nexa-settings-stats strong { font-size: 18px; }
+.nexa-settings-stats small { font-size: 9px; }
+.nexa-settings-note, .nexa-setting-info { gap: 8px; margin: 8px; padding: 9px; border-radius: 11px; }
+.nexa-settings-note strong, .nexa-setting-info strong { font-size: 10px; }
+.nexa-settings-note small, .nexa-setting-info small { font-size: 9px; line-height: 1.35; }
+.nexa-developer-card { gap: 9px; margin: 14px 0 8px; padding: 11px; border-radius: 15px; }
+.nexa-dev-avatar { width: 43px; height: 43px; flex-basis: 43px; border-radius: 13px; font-size: 21px; }
+.nexa-dev-copy { gap: 2px; }
+.nexa-dev-copy strong { font-size: 12px; }
+.nexa-dev-copy small { font-size: 9px; }
+.nexa-dev-facebook { margin-top: 3px; padding: 5px 8px; font-size: 9px; }
+.nexa-settings-actions { margin-top: 10px; }
+
+
+/* App update card */
+.nexa-update-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid rgba(25,212,123,.22);
+  border-radius: 17px;
+  background: linear-gradient(125deg, rgba(25,212,123,.12), rgba(16,26,21,.96));
+  color: var(--text, #f5f8f6);
+}
+.nexa-update-card:disabled { opacity: .78; cursor: default; }
+.nexa-update-icon {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  display: grid; place-items: center;
+  border-radius: 13px; background: rgba(25,212,123,.17);
+  color: #19d47b; font-size: 23px; font-weight: 900;
+}
+.nexa-update-copy { min-width: 0; flex: 1; display: grid; gap: 3px; }
+.nexa-update-copy strong { font-size: 13px; font-weight: 850; }
+.nexa-update-copy small { color: var(--muted, #89958e); font-size: 10px; line-height: 1.4; }
+.nexa-update-action {
+  flex: 0 0 auto; padding: 8px 10px; border-radius: 11px;
+  background: #19d47b; color: #04170c; font-size: 10px; font-weight: 900;
+}
+.nexa-update-card.is-current .nexa-update-action { background: rgba(255,255,255,.1); color: var(--text,#f5f8f6); }
+
+
+/* Complete Light Mode coverage for Settings and Folder shortcut controls. */
+:root[data-theme="light"] .nexa-settings-section,
+:root[data-theme="light"] .nexa-setting-card,
+:root[data-theme="light"] .nexa-settings-note,
+:root[data-theme="light"] .nexa-settings-stats > div {
+  background: #ffffff !important;
+  border-color: #d7e4db !important;
+  color: #17241c !important;
+  box-shadow: 0 5px 18px rgba(25,55,35,.07);
+}
+:root[data-theme="light"] .nexa-settings-section-title strong,
+:root[data-theme="light"] .nexa-setting-card strong,
+:root[data-theme="light"] .nexa-settings-note strong,
+:root[data-theme="light"] .nexa-settings-stats strong,
+:root[data-theme="light"] .nexa-setting-row strong {
+  color: #17241c !important;
+}
+:root[data-theme="light"] .nexa-settings-section-title small,
+:root[data-theme="light"] .nexa-setting-card small,
+:root[data-theme="light"] .nexa-settings-note small,
+:root[data-theme="light"] .nexa-settings-stats small,
+:root[data-theme="light"] .nexa-setting-row small {
+  color: #68776d !important;
+}
+:root[data-theme="light"] .nexa-setting-row {
+  color: #17241c !important;
+  border-bottom-color: #e2ebe5 !important;
+  background: transparent !important;
+}
+:root[data-theme="light"] .nexa-folder-nav {
+  background: rgba(248,252,249,.97) !important;
+  border-bottom: 1px solid #d7e4db;
+}
+:root[data-theme="light"] .nexa-folder-nav button,
+:root[data-theme="light"] .nexa-folder-back {
+  color: #263b2e !important;
+  background: #ffffff !important;
+  border-color: #cbdccf !important;
+}
+:root[data-theme="light"] .nexa-folder-nav button.active {
+  color: #062013 !important;
+  background: #19d47b !important;
+  border-color: #19d47b !important;
+}
+:root[data-theme="light"] .nexa-folder-heading {
+  color: #1b3b29 !important;
+  background: #e7f5ec !important;
+}
+:root[data-theme="light"] .nexa-storage-folder {
+  color: #263b2e !important;
+  background: #ffffff !important;
+  border-color: #d7e4db !important;
+}
+:root[data-theme="light"] .nexa-storage-open { color: #263b2e !important; }
+
+
+/* Explicit Dark Mode palette for generated Settings cards and folder shortcuts. */
+:root[data-theme="dark"] .nexa-settings-section,
+:root[data-theme="dark"] .nexa-setting-card {
+  background: linear-gradient(150deg, #16251c, #0b130e) !important;
+  border-color: rgba(255,255,255,.09) !important;
+  color: #f3f8f4 !important;
+}
+:root[data-theme="dark"] .nexa-settings-section-title strong,
+:root[data-theme="dark"] .nexa-setting-card strong,
+:root[data-theme="dark"] .nexa-setting-row strong { color: #f3f8f4 !important; }
+:root[data-theme="dark"] .nexa-settings-section-title small,
+:root[data-theme="dark"] .nexa-setting-card small,
+:root[data-theme="dark"] .nexa-setting-row small { color: #8fa095 !important; }
+:root[data-theme="dark"] .nexa-folder-nav {
+  background: rgba(8,13,11,.96) !important;
+  border-bottom-color: rgba(255,255,255,.08) !important;
+}
+:root[data-theme="dark"] .nexa-folder-nav button,
+:root[data-theme="dark"] .nexa-folder-back {
+  background: #1b2922 !important;
+  color: #e9f3ed !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+:root[data-theme="dark"] .nexa-folder-nav button.active {
+  background: #19d47b !important;
+  color: #062013 !important;
+  border-color: #19d47b !important;
+}
+:root[data-theme="dark"] .nexa-folder-heading {
+  background: rgba(25,212,123,.09) !important;
+  color: #e9f3ed !important;
+}
+:root[data-theme="dark"] .nexa-storage-folder {
+  background: rgba(255,255,255,.035) !important;
+  border-color: rgba(255,255,255,.1) !important;
+  color: #e9f3ed !important;
+}
+
+
+
+/* =========================================================
+   NEXA PREMIUM CONTRAST PASS — HOME + PLAYLISTS (DARK/LIGHT)
+   ========================================================= */
+.action-card {
+  min-height: 82px;
+  border-width: 1px;
+  box-shadow: 0 7px 20px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.music-card {
+  background: linear-gradient(135deg,#123d29 0%,#10291e 65%,#0c1d15 100%);
+  border-color: rgba(45,225,143,.28);
+}
+.video-card {
+  background: linear-gradient(135deg,#292347 0%,#1d1b35 65%,#151528 100%);
+  border-color: rgba(177,151,255,.28);
+}
+.music-card .action-icon {
+  background: linear-gradient(145deg,rgba(41,231,145,.22),rgba(16,119,72,.22));
+  border: 1px solid rgba(77,239,164,.22);
+  color: #70f0b0;
+}
+.video-card .action-icon {
+  background: linear-gradient(145deg,rgba(184,155,255,.23),rgba(94,75,160,.2));
+  border: 1px solid rgba(190,166,255,.25);
+  color: #c8b4ff;
+}
+.action-card h3 { color:#f6fff9; font-weight:850; }
+.action-card p { color:#b7c9be; }
+.action-card::after { color:rgba(255,255,255,.7); }
+.action-card:focus-visible { outline:2px solid var(--green); outline-offset:3px; }
+
+:root[data-theme="light"] .action-card {
+  box-shadow:0 8px 22px rgba(25,48,34,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+:root[data-theme="light"] .music-card {
+  background:linear-gradient(135deg,#e2f8eb 0%,#d2f0df 100%);
+  border-color:#9bd8b4;
+}
+:root[data-theme="light"] .video-card {
+  background:linear-gradient(135deg,#f0eaff 0%,#e5ddfb 100%);
+  border-color:#c2b2ef;
+}
+:root[data-theme="light"] .music-card .action-icon {
+  background:linear-gradient(145deg,#c4f1d5,#e7faee);
+  border-color:#a7dfbd;
+  color:#087a46;
+}
+:root[data-theme="light"] .video-card .action-icon {
+  background:linear-gradient(145deg,#dcd0ff,#f0ebff);
+  border-color:#c6b6f2;
+  color:#6242a8;
+}
+:root[data-theme="light"] .action-card h3 { color:#173b29; }
+:root[data-theme="light"] .action-card p { color:#496b57; }
+:root[data-theme="light"] .action-card::after { color:#496b57; }
+:root[data-theme="light"] .action-card:active { border-color:#239b60; }
+
+/* Playlist page: stronger contrast over the injected legacy component styles. */
+.nexa-playlist-card {
+  border:1px solid rgba(105,190,143,.22) !important;
+  border-radius:19px !important;
+  background:linear-gradient(145deg,#172b20,#101a15 75%) !important;
+  box-shadow:0 10px 25px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+.nexa-playlist-info h3 { color:#f5fff8 !important; }
+.nexa-playlist-info p { color:#b4c8bb !important; opacity:1 !important; }
+.nexa-playlist-summary .nexa-playlist-stat {
+  border-color:rgba(69,220,139,.2) !important;
+  background:linear-gradient(135deg,rgba(25,212,123,.16),rgba(255,255,255,.035)) !important;
+}
+.nexa-playlist-stat strong { color:#72edaf !important; }
+.nexa-playlist-stat small { color:#b3c3b9 !important; }
+.nexa-playlist-search,.nexa-playlist-sort {
+  border:1px solid rgba(160,190,172,.22) !important;
+  background:#17251d !important;
+  color:#f2fff7 !important;
+}
+.nexa-playlist-search::placeholder { color:#a4b6aa !important; }
+.nexa-playlist-more,.nexa-track-more {
+  border-color:rgba(190,215,199,.22) !important;
+  background:rgba(255,255,255,.09) !important;
+  color:#f0fff6 !important;
+}
+.nexa-playlist-track {
+  border-color:rgba(180,210,190,.12) !important;
+  background:rgba(4,12,8,.35) !important;
+}
+.nexa-playlist-track-name { color:#eaf6ee !important; }
+.nexa-playlist-track-number { color:#91c5a5 !important; }
+.nexa-playlist-actions button {
+  border-color:rgba(160,205,177,.18) !important;
+  background:rgba(255,255,255,.07) !important;
+  color:#e3f5e9 !important;
+}
+.nexa-playlist-actions button:first-child {
+  background:rgba(25,212,123,.18) !important;
+  color:#79efb4 !important;
+}
+.nexa-playlist-empty,.nexa-playlist-empty-page {
+  color:#b8c9bf !important;
+  border-color:rgba(130,190,151,.25) !important;
+}
+.nexa-playlist-create {
+  background:linear-gradient(110deg,#39e89a,#12ad68) !important;
+  color:#062315 !important;
+  box-shadow:0 8px 22px rgba(12,180,102,.22) !important;
+}
+
+:root[data-theme="light"] .nexa-playlist-card {
+  border-color:#c9dfd0 !important;
+  background:linear-gradient(145deg,#ffffff,#f2f8f4) !important;
+  box-shadow:0 9px 22px rgba(33,67,45,.09) !important;
+}
+:root[data-theme="light"] .nexa-playlist-info h3 { color:#183b28 !important; }
+:root[data-theme="light"] .nexa-playlist-info p { color:#5b7163 !important; }
+:root[data-theme="light"] .nexa-playlist-summary .nexa-playlist-stat {
+  border-color:#c8e5d2 !important;
+  background:linear-gradient(135deg,#e5f7ec,#f6fbf7) !important;
+}
+:root[data-theme="light"] .nexa-playlist-stat strong { color:#087c49 !important; }
+:root[data-theme="light"] .nexa-playlist-stat small { color:#587363 !important; }
+:root[data-theme="light"] .nexa-playlist-search,
+:root[data-theme="light"] .nexa-playlist-sort {
+  border-color:#c8d9cd !important;
+  background:#fff !important;
+  color:#203b2b !important;
+}
+:root[data-theme="light"] .nexa-playlist-search::placeholder { color:#829187 !important; }
+:root[data-theme="light"] .nexa-playlist-more,
+:root[data-theme="light"] .nexa-track-more {
+  border-color:#cbdccf !important;
+  background:#edf5ef !important;
+  color:#31533e !important;
+}
+:root[data-theme="light"] .nexa-playlist-track {
+  border-color:#dce9df !important;
+  background:#f3f8f4 !important;
+}
+:root[data-theme="light"] .nexa-playlist-track-name { color:#263d2e !important; }
+:root[data-theme="light"] .nexa-playlist-track-number { color:#688574 !important; }
+:root[data-theme="light"] .nexa-playlist-actions button {
+  border-color:#d2e2d6 !important;
+  background:#edf5ef !important;
+  color:#31513d !important;
+}
+:root[data-theme="light"] .nexa-playlist-actions button:first-child {
+  border-color:#b8e0c7 !important;
+  background:#dff5e7 !important;
+  color:#087b48 !important;
+}
+:root[data-theme="light"] .nexa-playlist-empty,
+:root[data-theme="light"] .nexa-playlist-empty-page {
+  border-color:#c8dfd0 !important;
+  background:#f5faf6 !important;
+  color:#5d7465 !important;
+}
+
+
+/* =========================================================
+   PLAYING QUEUE — EXPLICIT DARK / LIGHT CONTRAST
+========================================================= */
+:root[data-theme="dark"] .player-screen .queue-panel {
+  color: #f4faf6 !important;
+  background: linear-gradient(155deg, #1a3024 0%, #101b15 100%) !important;
+  border: 1px solid rgba(119,235,171,.22) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+:root[data-theme="dark"] .player-screen .queue-panel h3 {
+  color: #f6fff9 !important;
+}
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item,
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item span,
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item b {
+  color: #eaf5ee !important;
+  opacity: 1 !important;
+}
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item {
+  border-bottom-color: rgba(255,255,255,.10) !important;
+}
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item.current,
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item.current span,
+:root[data-theme="dark"] .player-screen .queue-panel .queue-item.current b {
+  color: #55efa0 !important;
+}
+:root[data-theme="dark"] .player-screen .queue-panel .queue-close {
+  color: #f4fff8 !important;
+  background: rgba(255,255,255,.12) !important;
+}
+
+:root[data-theme="light"] .player-screen .queue-panel {
+  color: #17291e !important;
+  background: linear-gradient(155deg, #ffffff 0%, #edf6f0 100%) !important;
+  border: 1px solid #cfe2d5 !important;
+  box-shadow: 0 18px 45px rgba(28,65,42,.20) !important;
+}
+:root[data-theme="light"] .player-screen .queue-panel h3 {
+  color: #14291c !important;
+}
+:root[data-theme="light"] .player-screen .queue-panel .queue-item,
+:root[data-theme="light"] .player-screen .queue-panel .queue-item span,
+:root[data-theme="light"] .player-screen .queue-panel .queue-item b {
+  color: #263b2e !important;
+  opacity: 1 !important;
+}
+:root[data-theme="light"] .player-screen .queue-panel .queue-item {
+  border-bottom-color: #dce9df !important;
+}
+:root[data-theme="light"] .player-screen .queue-panel .queue-item.current,
+:root[data-theme="light"] .player-screen .queue-panel .queue-item.current span,
+:root[data-theme="light"] .player-screen .queue-panel .queue-item.current b {
+  color: #087b49 !important;
+}
+:root[data-theme="light"] .player-screen .queue-panel .queue-close {
+  color: #23412f !important;
+  background: #e4f1e8 !important;
+}
+
+/* =========================================================
+   VIDEO PLAYER — PREMIUM GLASS CONTROLS / COMPACT BUTTONS
+   CSS-only: playback and gesture logic remain untouched.
+========================================================= */
+.video-modal {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(25,212,123,.09), transparent 52%),
+    #020403 !important;
+}
+.video-top-bar {
+  min-height: 54px !important;
+  padding: max(8px, env(safe-area-inset-top)) 13px 8px !important;
+  background: linear-gradient(180deg, rgba(3,9,6,.88), rgba(3,9,6,.30) 72%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.video-top-bar .close-video,
+.video-top-bar .video-window-btn {
+  width: 37px !important;
+  height: 37px !important;
+  border: 1px solid rgba(255,255,255,.20) !important;
+  background: rgba(20,31,25,.78) !important;
+  color: #f5fff8 !important;
+  font-size: 16px !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+/* Keep the Lock control precisely centered in the top toolbar. */
+.video-top-bar .video-lock-btn {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  z-index: 35 !important;
+  transform: translate(-50%, -50%) !important;
+}
+.video-top-bar .video-lock-btn:active {
+  transform: translate(-50%, -50%) scale(.92) !important;
+}
+.video-window-actions {
+  gap: 7px !important;
+}
+.video-controls {
+  padding: 14px 13px max(13px, env(safe-area-inset-bottom)) !important;
+  border: 1px solid rgba(255,255,255,.10);
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0 !important;
+  background: linear-gradient(180deg, rgba(4,10,7,.16), rgba(4,10,7,.88) 20%, rgba(3,8,5,.97)) !important;
+  box-shadow: 0 -12px 35px rgba(0,0,0,.18);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+.video-controls .video-title {
+  margin-bottom: 9px !important;
+  color: #f5fff8 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .15px;
+}
+.video-control-buttons {
+  gap: 7px !important;
+  margin: 7px 0 9px !important;
+}
+.video-control-buttons button {
+  flex: 1 1 0;
+  min-width: 0 !important;
+  min-height: 39px !important;
+  height: 39px !important;
+  padding: 0 5px !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, rgba(49,64,55,.92), rgba(23,34,27,.96)) !important;
+  color: #effaf3 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.video-control-buttons #videoPlayPause {
+  flex: 0 0 46px;
+  min-width: 46px !important;
+  min-height: 43px !important;
+  height: 43px !important;
+  border: 1px solid rgba(119,255,183,.65) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #42e99a, #12b96b) !important;
+  color: #062415 !important;
+  font-size: 18px !important;
+  box-shadow: 0 6px 18px rgba(25,212,123,.26), inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+.video-control-buttons button:active {
+  transform: scale(.94) !important;
+}
+.video-controls input[type="range"] {
+  min-height: 20px !important;
+  height: 20px;
+  margin: 7px 0 5px;
+  accent-color: #35e895;
+}
+.video-controls .video-time-row {
+  color: rgba(239,250,243,.78) !important;
+  font-size: 10px !important;
+}
+@media (max-width: 380px) {
+  .video-control-buttons { gap: 5px !important; }
+  .video-control-buttons button {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 3px !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+  }
+  .video-control-buttons #videoPlayPause {
+    flex-basis: 42px;
+    min-width: 42px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .video-top-bar { min-height: 40px !important; }
+  .video-top-bar .close-video,
+  .video-top-bar .video-window-btn { width: 32px !important; height: 32px !important; }
+  .video-controls { padding: 5px 12px calc(5px + env(safe-area-inset-bottom)) !important; }
+  .video-controls .video-title { margin: 0 0 3px !important; font-size: 10px !important; }
+  .video-control-buttons { margin: 3px 0 !important; gap: 5px !important; }
+  .video-control-buttons button { min-height: 30px !important; height: 30px !important; }
+  .video-control-buttons #videoPlayPause { min-height: 34px !important; height: 34px !important; }
+}
